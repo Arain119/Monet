@@ -150,6 +150,6 @@ docs/
 
 ## Acknowledgements
 
-- **[Surya Narreddi](https://surya.website/work)**: Pioneering inspiration on code-based watercolor painting with RLVR.
-- **[p5.brush](https://github.com/acamposuribe/p5.brush)** (Alejandro Campos Uribe): Expressive WebGL watercolor and brush physics engine.
+- [**Surya Narreddi**](https://surya.website/work): Pioneering inspiration on code-based watercolor painting with RLVR.
+- [**p5.brush**](https://github.com/acamposuribe/p5.brush) (Alejandro Campos Uribe): Expressive WebGL watercolor and brush physics engine.
 - **Thinking Machines Lab**: Open-source `Inkling-2-Mini` multimodal model and Tinker RL platform.

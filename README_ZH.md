@@ -2,7 +2,7 @@
 
 # Monet
 
-**Monet** 是一个端到端多模态代码水彩画家项目，致敬并启发自 **Surya Narreddi（[surya.website/work](https://surya.website/work)）** 的水彩代码绘画前沿研究。
+**Monet** 是一个端到端多模态代码水彩画家项目，致敬并启发自 **Surya Narreddi**（[surya.website/work](https://surya.website/work)）的水彩代码绘画前沿研究。
 
 本项目基于开源多模态模型 **`thinkingmachines/Inkling-2-Mini`**（通过 Tinker 免费层进行 SFT + 多轮 GSPO RLVR 训练）与 **`p5.js v2 + p5.brush`（WebGL）** 物理水彩渲染沙盒，让模型像人类画师一样通过**多轮纯增量分层作画**（`落笔 → 渲染 → 视觉审视 → 罩染细化 → <finish/>`），用可执行代码一笔一画创作水彩画作。
 
@@ -150,6 +150,6 @@ docs/
 
 ## 致谢（Acknowledgements）
 
-- **[Surya Narreddi](https://surya.website/work)**：本项目深受其代码水彩与 RLVR 系列研究的启发与指引。
-- **[p5.brush](https://github.com/acamposuribe/p5.brush)**（Alejandro Campos Uribe）：提供了自然优美的 WebGL 水彩与笔刷物理模拟引擎。
+- [**Surya Narreddi**](https://surya.website/work)：本项目深受其代码水彩与 RLVR 系列研究的启发与指引。
+- [**p5.brush**](https://github.com/acamposuribe/p5.brush)（Alejandro Campos Uribe）：提供了自然优美的 WebGL 水彩与笔刷物理模拟引擎。
 - **Thinking Machines Lab**：提供了开源多模态模型 `Inkling-2-Mini` 与 Tinker 强化学习训练平台。
