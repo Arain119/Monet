@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monet Arena — Code-to-Watercolor RL Studio</title>
+  <style>
+    :root {
+      --paper: #f7f3eb;
+      --card: #fffdf9;
+      --ink: #22201d;
+      --muted: #6c655c;
+      --accent: #c85a3a;
+      --teal: #2a6f77;
+      --border: #e5dfd3;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Georgia, "Noto Serif SC", serif;
+      background: var(--paper);
+      color: var(--ink);
+    }
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 28px;
+      border-bottom: 1px solid var(--border);
+      background: var(--card);
+    }
+    header h1 { margin: 0; font-size: 22px; letter-spacing: 0.4px; }
+    header span.sub { font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); }
+    nav { display: flex; gap: 8px; }
+    nav button {
+      border: 1px solid var(--border);
+      background: transparent;
+      padding: 8px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-family: system-ui, sans-serif;
+      font-size: 13px;
+    }
+    nav button.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    main { max-width: 1280px; margin: 24px auto; padding: 0 24px 48px; }
+    .panel { display: none; }
+    .panel.active { display: block; }
+    .pair-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 16px; }
+    .art-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .art-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: contain; border-radius: 6px; background: #f3ede2; }
+    .actions { display: flex; gap: 10px; justify-content: center; margin-top: 18px; }
+    .btn {
+      font-family: system-ui, sans-serif;
+      padding: 10px 18px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn.teal { background: var(--teal); color: #fff; border-color: var(--teal); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .meta { font-family: system-ui, sans-serif; font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.45; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 11px;
+      background: #efe8dc; color: var(--ink); font-family: system-ui, sans-serif; margin-right: 4px;
+    }
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    textarea#codeEditor {
+      width: 100%; height: 560px; font-family: Consolas, monospace; font-size: 13px;
+      padding: 12px; border-radius: 8px; border: 1px solid var(--border); background: #1f1d1a; color: #f4efe6;
+    }
+    iframe#studioFrame { width: 100%; height: 560px; border: 1px solid var(--border); border-radius: 8px; background: #f6f1e8; }
+    table { width: 100%; border-collapse: collapse; margin-top: 18px; font-family: system-ui, sans-serif; font-size: 13px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Monet Arena</h1>
+      <span class="sub">p5.brush Watercolor RL · Tinker Free Tier (Inkling-2-Mini)</span>
+    </div>
+    <nav>
+      <button class="active" onclick="switchTab('live', this)">AI 实时画室</button>
+      <button onclick="switchTab('arena', this)">双盲 Arena</button>
+      <button onclick="switchTab('curate', this)">参考池标注</button>
+      <button onclick="switchTab('gallery', this)">训练画廊</button>
+      <button onclick="switchTab('studio', this)">实时代码画布</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="tab-live" class="panel active">
+      <p class="meta">使用当前锁定冠军权重 + <b>Two-Stage Visual Search</b>（本地 RTX 4060 Ti 50ms 异构美学裁判自动择优 + 零退化保底），输入任意画面描述即可实时生成画廊级 p5.brush 水彩画。</p>
+      <div class="art-card" style="margin-top:12px;">
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <input id="livePrompt" type="text" placeholder="例如：A tranquil mountain lake at golden hour with pine reflections and a wooden dock" style="flex:1;min-width:280px;padding:10px 12px;border-radius:7px;border:1px solid var(--border);font-size:14px;" />
+          <label class="meta" style="margin:0;">初稿 N:
+            <select id="liveBoN" style="padding:6px;border-radius:6px;border:1px solid var(--border);"><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option></select>
+          </label>
+          <label class="meta" style="margin:0;">模式:
+            <select id="liveStage" style="padding:6px;border-radius:6px;border:1px solid var(--border);"><option value="2" selected>Stage 2 (视觉自评精修)</option><option value="1">Stage 1 (单轮快速)</option></select>
+          </label>
+          <button id="livePaintBtn" class="btn primary" onclick="runLivePaint()">开始作画</button>
+        </div>
+        <div id="liveStatus" class="meta" style="margin-top:10px;"></div>
+      </div>
+      <div id="liveResult" style="margin-top:18px;"></div>
+    </section>
+
+    <section id="tab-arena" class="panel">
+      <p class="meta">盲测对比两张由不同 Checkpoint 生成的 p5.brush 水彩画，选择你认为更具艺术美感与水彩质感的一张。</p>
+      <div id="arenaContainer"></div>
+      <div class="actions">
+        <button class="btn primary" onclick="vote('left')">左边更好 (A)</button>
+        <button class="btn" onclick="vote('tie')">平局 (T)</button>
+        <button class="btn teal" onclick="vote('right')">右边更好 (B)</button>
+      </div>
+      <h3>Elo 排行榜</h3>
+      <table id="eloTable"><thead><tr><th>Checkpoint</th><th>Elo</th></tr></thead><tbody></tbody></table>
+    </section>
+
+    <section id="tab-curate" class="panel">
+      <p class="meta">复刻 Surya 的 <b>love / okay / nope</b> 人工精选流程：被标为 <b>Love</b> 的画作会自动进入 Pairwise Verifier 参考画池。</p>
+      <div id="curateStats" class="meta"></div>
+      <div id="curateGrid" class="gallery-grid" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="tab-gallery" class="panel">
+      <div id="runMetrics" class="meta"></div>
+      <div id="galleryGrid" class="gallery-grid" style="margin-top:14px;"></div>
+    </section>
+
+    <section id="tab-studio" class="panel">
+      <p class="meta">直接编辑模型生成的 p5.brush 源代码并实时在左侧/右侧重绘。</p>
+      <div class="studio-grid">
+        <div>
+          <textarea id="codeEditor">function setup() {
+  createCanvas(520, 520, WEBGL);
+  background('#f6f1e8');
+  randomSeed(42);
+  brush.scaleBrushes(1.8);
+  brush.noStroke();
+  brush.fill('#e07a5f', 90);
+  brush.fillBleed(0.28, 'out');
+  brush.fillTexture(0.55, 0.35);
+  brush.circle(0, 0, 120);
+  noLoop();
+}</textarea>
+          <div class="actions" style="justify-content:flex-start;">
+            <button class="btn primary" onclick="runStudio()">运行并重绘</button>
+          </div>
+        </div>
+        <iframe id="studioFrame"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let currentPair = null;
+    let allSamples = [];
+    let lastLiveCode = '';
+
+    async function runLivePaint() {
+      const prompt = document.getElementById('livePrompt').value.trim();
+      if (!prompt) return;
+      const btn = document.getElementById('livePaintBtn');
+      const status = document.getElementById('liveStatus');
+      const box = document.getElementById('liveResult');
+      btn.disabled = true;
+      status.textContent = '正在调用 Tinker 采样 + 本地 WebGL 渲染 + RTX 4060 Ti 美学裁判择优（约 30–90 秒）...';
+      try {
+        const res = await fetch('/api/studio/paint', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            prompt,
+            stage: Number(document.getElementById('liveStage').value),
+            best_of_n: Number(document.getElementById('liveBoN').value),
+            turn2_best_of_n: 2,
+            temperature: 0.78
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || 'Paint failed');
+        lastLiveCode = data.js_code || '';
+        const fm = data.final_metrics || {};
+        status.innerHTML = `完成！耗时 <b>${data.elapsed_s}s</b> · 最终选用 <b>Turn ${data.used_turn}</b> · Local Aesthetic = <b>${fm.total ?? 'n/a'}</b> · PickScore = <b>${fm.pickscore_raw ?? 'n/a'}</b>`;
+        box.innerHTML = `<div class="pair-grid">
+          <div class="art-card">
+            <img src="${data.final_image_url}" alt="final" />
+            <div class="meta"><b>最终画廊成品 (Turn ${data.used_turn})</b> · LA=${fm.total ?? 'n/a'} · PS=${fm.pickscore_raw ?? 'n/a'}</div>
+            <div style="margin-top:8px;"><button class="btn teal" onclick="openLiveCodeInStudio()">在实时代码画布中微调</button></div>
+          </div>
+          <div class="art-card">
+            ${data.turn2_image_url ? `<img src="${data.turn1_image_url}" alt="turn1" /><div class="meta"><b>Turn 1 初稿</b> · LA=${data.turn1_metrics?.total ?? 'n/a'} · PS=${data.turn1_metrics?.pickscore_raw ?? 'n/a'}</div>` : ''}
+            ${data.critique ? `<div class="meta" style="margin-top:10px;color:#2a6f77;"><b>视觉自评 &lt;critique&gt;:</b><br/>${data.critique}</div>` : '<div class="meta">单轮模式（未启用 Turn 2 视觉自评）</div>'}
+          </div>
+        </div>`;
+      } catch (err) {
+        status.textContent = '生成失败: ' + err.message;
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function openLiveCodeInStudio() {
+      document.getElementById('codeEditor').value = lastLiveCode;
+      switchTab('studio', document.querySelectorAll('nav button')[4]);
+    }
+
+    function switchTab(id, btn) {
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      if (id === 'studio') runStudio();
+    }
+
+    async function loadArena() {
+      const res = await fetch('/api/arena/pair');
+      const data = await res.json();
+      const box = document.getElementById('arenaContainer');
+      if (!data.pair) {
+        box.innerHTML = `<p class="meta">${data.message}</p>`;
+        currentPair = null;
+        return;
+      }
+      currentPair = data.pair;
+      box.innerHTML = `<div class="pair-grid">${data.pair.map((item, i) => `
+        <div class="art-card">
+          <img src="${item.image_url}" alt="painting" />
+          <div class="meta"><b>${i === 0 ? 'Painting A' : 'Painting B'}</b> · ${item.prompt}</div>
+        </div>
+      `).join('')}</div>`;
+      loadLeaderboard();
+    }
+
+    async function vote(winner) {
+      if (!currentPair) return;
+      await fetch('/api/arena/vote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          left_uid: currentPair[0].uid,
+          right_uid: currentPair[1].uid,
+          left_tag: currentPair[0].model_tag,
+          right_tag: currentPair[1].model_tag,
+          winner
+        })
+      });
+      loadArena();
+    }
+
+    async function loadLeaderboard() {
+      const res = await fetch('/api/arena/leaderboard');
+      const data = await res.json();
+      const tbody = document.querySelector('#eloTable tbody');
+      tbody.innerHTML = data.leaderboard.map(r => `<tr><td>${r.model_tag}</td><td>${r.elo}</td></tr>`).join('');
+    }
+
+    async function curate(uid, tier, prompt) {
+      const res = await fetch('/api/curate', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ uid, tier, prompt })
+      });
+      const data = await res.json();
+      document.getElementById('curateStats').textContent = `当前参考池统计: ${JSON.stringify(data.stats)}`;
+    }
+
+    function openInStudio(idx) {
+      const s = allSamples[idx];
+      if (!s) return;
+      document.getElementById('codeEditor').value = s.js_code || '';
+      switchTab('studio', document.querySelectorAll('nav button')[4]);
+    }
+
+    function runStudio() {
+      const code = document.getElementById('codeEditor').value;
+      const html = `<!DOCTYPE html><html><head><meta charset="utf-8"/>
+        <style>html,body{margin:0;overflow:hidden;background:#f6f1e8;display:flex;align-items:center;justify-content:center;height:100%;}</style>
+        <script src="/assets/vendor/p5.min.js"><\/script>
+        <script src="/assets/vendor/p5.brush.min.js"><\/script>
+      </head><body><script>
+        if (window.brush && typeof window.brush.render !== 'function') window.brush.render = () => {};
+        ${code}
+      <\/script></body></html>`;
+      document.getElementById('studioFrame').srcdoc = html;
+    }
+
+    async function loadRuns() {
+      const res = await fetch('/api/runs');
+      const data = await res.json();
+      allSamples = data.samples || [];
+      document.getElementById('curateStats').textContent = `当前参考池统计: ${JSON.stringify(data.reference_stats)}`;
+
+      document.getElementById('runMetrics').innerHTML = (data.runs || []).map(r =>
+        `<span class="badge">${r.name} (${r.metrics.length} steps)</span>`
+      ).join('') || '暂无训练记录，运行 scripts/train.py 后刷新即可查看。';
+
+      const cards = allSamples.map((s, idx) => `
+        <div class="art-card">
+          <img src="${s.image_url}" alt="painting" />
+          <div class="meta">
+            <span class="badge">R=${s.reward?.total ?? 'n/a'}</span>
+            <span class="badge">${s.model_tag}</span>
+            <div style="margin-top:6px;">${s.prompt}</div>
+            ${s.critique ? `<div style="margin-top:4px;color:#2a6f77;"><b>Critique:</b> ${s.critique.slice(0, 140)}</div>` : ''}
+            <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+              <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="openInStudio(${idx})">编辑代码</button>
+              <button class="btn primary" style="padding:4px 8px;font-size:12px;" onclick="curate('${s.uid}','love',\`${(s.prompt||'').replace(/`/g,'')}\`)">Love</button>
+              <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="curate('${s.uid}','okay',\`${(s.prompt||'').replace(/`/g,'')}\`)">Okay</button>
+              <button class="btn" style="padding:4px 8px;font-size:12px;" onclick="curate('${s.uid}','nope',\`${(s.prompt||'').replace(/`/g,'')}\`)">Nope</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('galleryGrid').innerHTML = cards;
+      document.getElementById('curateGrid').innerHTML = cards;
+    }
+
+    loadRuns();
+    loadArena();
+  </script>
+</body>
+</html>

@@ -1,0 +1,827 @@
+{
+  "seed_20261209_013440_00": {
+    "file": "seed_20261209_013440_00.png",
+    "tier": "okay",
+    "prompt": "A peach hibiscus flower in watercolour with layered translucent petals and soft green leaves"
+  },
+  "seed_20261209_013440_01": {
+    "file": "seed_20261209_013440_01.png",
+    "tier": "okay",
+    "prompt": "Water lilies floating on a tranquil pond with Monet-inspired blue and rose reflections"
+  },
+  "ref_base_hibiscus": {
+    "file": "ref_base_hibiscus.png",
+    "tier": "okay",
+    "prompt": ""
+  },
+  "ref_base_kingfisher": {
+    "file": "ref_base_kingfisher.png",
+    "tier": "okay",
+    "prompt": ""
+  },
+  "ref_base_mountains": {
+    "file": "ref_base_mountains.png",
+    "tier": "okay",
+    "prompt": ""
+  },
+  "ref_base_waterlilies": {
+    "file": "ref_base_waterlilies.png",
+    "tier": "okay",
+    "prompt": ""
+  },
+  "ref_maple_s2": {
+    "file": "ref_maple_s2.png",
+    "tier": "okay",
+    "prompt": ""
+  },
+  "cma_172894": {
+    "file": "cma_172894.png",
+    "tier": "love",
+    "prompt": "Amaryllis — Charles Demuth (American, 1883–1935) [CMA CC0]"
+  },
+  "cma_110565": {
+    "file": "cma_110565.png",
+    "tier": "love",
+    "prompt": "Fighting Horses — Théodore Géricault (French, 1791–1824) [CMA CC0]"
+  },
+  "cma_173965": {
+    "file": "cma_173965.png",
+    "tier": "love",
+    "prompt": "Lighthouse Village (also known as Cape Elizabeth) — Edward Hopper (American, 1882–1967) [CMA CC0]"
+  },
+  "cma_131337": {
+    "file": "cma_131337.png",
+    "tier": "love",
+    "prompt": "Boy with Anchor — Winslow Homer (American, 1836–1910) [CMA CC0]"
+  },
+  "cma_147393": {
+    "file": "cma_147393.png",
+    "tier": "love",
+    "prompt": "Leaping Trout — Winslow Homer (American, 1836–1910) [CMA CC0]"
+  },
+  "cma_131338": {
+    "file": "cma_131338.png",
+    "tier": "love",
+    "prompt": "Flüelen, from the Lake of Lucerne — Joseph Mallord William Turner (British, 1775–1851) [CMA CC0]"
+  },
+  "cma_173962": {
+    "file": "cma_173962.png",
+    "tier": "love",
+    "prompt": "The Sun Through the Trees — Charles Burchfield (American, 1893–1967) [CMA CC0]"
+  },
+  "cma_159770": {
+    "file": "cma_159770.png",
+    "tier": "love",
+    "prompt": "The Valley of the Tyne, My Native Country near Henshaw — John Martin (British, 1789–1854) [CMA CC0]"
+  },
+  "cma_124733": {
+    "file": "cma_124733.png",
+    "tier": "love",
+    "prompt": "Dead Blue Roller — Hans Hoffmann (German, 1545/50–1591/92) [CMA CC0]"
+  },
+  "cma_150174": {
+    "file": "cma_150174.png",
+    "tier": "love",
+    "prompt": "Dancing Sailors — Charles Demuth (American, 1883–1935) [CMA CC0]"
+  },
+  "cma_159769": {
+    "file": "cma_159769.png",
+    "tier": "love",
+    "prompt": "Italian Landscape — John Robert Cozens (British, 1752–1797) [CMA CC0]"
+  },
+  "cma_108452": {
+    "file": "cma_108452.png",
+    "tier": "love",
+    "prompt": "May Day, Central Park — Maurice Prendergast (American, born Newfoundland [now Canada], 1858–1924) [CMA CC0]"
+  },
+  "cma_167560": {
+    "file": "cma_167560.png",
+    "tier": "love",
+    "prompt": "The Golden Hour — Samuel Palmer (British, 1805–1881) [CMA CC0]"
+  },
+  "cma_447789": {
+    "file": "cma_447789.png",
+    "tier": "love",
+    "prompt": "Footpath in the Woods — Paul Cezanne (French, 1839–1906) [CMA CC0]"
+  },
+  "cma_119728": {
+    "file": "cma_119728.png",
+    "tier": "love",
+    "prompt": "Descent into the Plain of Granada — David Roberts (Scottish, 1796–1864) [CMA CC0]"
+  },
+  "cma_128810": {
+    "file": "cma_128810.png",
+    "tier": "love",
+    "prompt": "Hillside — Charles Burchfield (American, 1893–1967) [CMA CC0]"
+  },
+  "cma_118157": {
+    "file": "cma_118157.png",
+    "tier": "love",
+    "prompt": "A Rishi Stirring Up a Storm — John La Farge (American, 1835–1910) [CMA CC0]"
+  },
+  "cma_166678": {
+    "file": "cma_166678.png",
+    "tier": "love",
+    "prompt": "Dawn—Hunter with Dog — Henri Joseph Harpignies (French, 1819–1916) [CMA CC0]"
+  },
+  "cma_149397": {
+    "file": "cma_149397.png",
+    "tier": "love",
+    "prompt": "Trees and Undergrowth — Garden William Fraser (British, 1856–1921) [CMA CC0]"
+  },
+  "cma_135286": {
+    "file": "cma_135286.png",
+    "tier": "love",
+    "prompt": "Landscape with Wheelbarrow — Vincent van Gogh (Dutch, 1853–1890) [CMA CC0]"
+  },
+  "cma_117901": {
+    "file": "cma_117901.png",
+    "tier": "love",
+    "prompt": "Smelting Works at Denver — Thomas Moran (American, born England, 1837–1926) [CMA CC0]"
+  },
+  "cma_149354": {
+    "file": "cma_149354.png",
+    "tier": "love",
+    "prompt": "The Trailing Fog — Frank Wilcox (American, 1887–1964) [CMA CC0]"
+  },
+  "cma_121273": {
+    "file": "cma_121273.png",
+    "tier": "love",
+    "prompt": "Portrait of Lady Grace Anna Newenham — Horace Hone (British, 1756–1825) [CMA CC0]"
+  },
+  "cma_119729": {
+    "file": "cma_119729.png",
+    "tier": "love",
+    "prompt": "Bray Church Yard — John Varley (British, 1778–1842) [CMA CC0]"
+  },
+  "cma_150020": {
+    "file": "cma_150020.png",
+    "tier": "love",
+    "prompt": "Study of a Plant, Possibly Thistle — Léon Bonvin (French, 1834–1866) [CMA CC0]"
+  },
+  "cma_78002": {
+    "file": "cma_78002.png",
+    "tier": "love",
+    "prompt": "On Morse Mountain, No. 6, Maine — John Marin (American, 1870–1953) [CMA CC0]"
+  },
+  "cma_123432": {
+    "file": "cma_123432.png",
+    "tier": "nope",
+    "prompt": "Bahram Gur Arrives at the House of a Merchant, text page (recto); Bahram Gur Slays a Dragon (verso), from a Shahnama (Book of Kings) of Firdausi (940–1019 or 1025), known as the Great Mongol Shahnama — Unknown [CMA CC0]"
+  },
+  "cma_124814": {
+    "file": "cma_124814.png",
+    "tier": "love",
+    "prompt": "The Patio — John Singer Sargent (American, born Italy, 1856–1925) [CMA CC0]"
+  },
+  "cma_124808": {
+    "file": "cma_124808.png",
+    "tier": "love",
+    "prompt": "View of the Institut de France from the Foot of the Pont Royal — Henri Joseph Harpignies (French, 1819–1916) [CMA CC0]"
+  },
+  "cma_127227": {
+    "file": "cma_127227.png",
+    "tier": "love",
+    "prompt": "Church Bells Ringing, Rainy Winter Night — Charles Burchfield (American, 1893–1967) [CMA CC0]"
+  },
+  "cma_119017": {
+    "file": "cma_119017.png",
+    "tier": "love",
+    "prompt": "A Woman Putting Flowers in Her Hair — Rosalba Carriera (Italian, 1675–1757) [CMA CC0]"
+  },
+  "cma_703436": {
+    "file": "cma_703436.png",
+    "tier": "love",
+    "prompt": "Sewing near the Window — Berthe Morisot (French, 1841–1895) [CMA CC0]"
+  },
+  "cma_123434": {
+    "file": "cma_123434.png",
+    "tier": "nope",
+    "prompt": "Bahram Gur Slays a Dragon (verso), from a Shahnama (Book of Kings) of Firdausi (940–1019 or 1025), known as the Great Mongol Shahnama — Unknown [CMA CC0]"
+  },
+  "cma_119716": {
+    "file": "cma_119716.png",
+    "tier": "love",
+    "prompt": "Bolton Abbey — David Cox (British, 1783–1859) [CMA CC0]"
+  },
+  "cma_135614": {
+    "file": "cma_135614.png",
+    "tier": "love",
+    "prompt": "Pasture Rose (Rosa Carolina Corymbosa) — Pierre-Joseph Redouté (French, 1759–1840) [CMA CC0]"
+  },
+  "cma_124167": {
+    "file": "cma_124167.png",
+    "tier": "nope",
+    "prompt": "Royal Reception in a Landscape, right folio from the double frontispiece of a Shahnama (Book of Kings) of Firdausi (Persian, about 940–1019 or 1025) (verso) — Unknown [CMA CC0]"
+  },
+  "cma_124002": {
+    "file": "cma_124002.png",
+    "tier": "nope",
+    "prompt": "Left side of a double-page album folio: Outside a Royal Encampment (recto) — Bihzad (Iranian, active 1470–1506) [CMA CC0]"
+  },
+  "cma_124165": {
+    "file": "cma_124165.png",
+    "tier": "nope",
+    "prompt": "Royal Reception in a Landscape, right folio from a double-page frontispiece of a Shahnama (Book of Kings) of Firdausi (940–1019 or 1025) — Unknown [CMA CC0]"
+  },
+  "cma_166702": {
+    "file": "cma_166702.png",
+    "tier": "love",
+    "prompt": "Return from the Horse Fair — Rosa Bonheur (French, 1822–1899) [CMA CC0]"
+  },
+  "cma_169578": {
+    "file": "cma_169578.png",
+    "tier": "love",
+    "prompt": "The Temple of Vesta and the Falls at Tivoli — William Callow (British, 1812–1908) [CMA CC0]"
+  },
+  "cma_144705": {
+    "file": "cma_144705.png",
+    "tier": "love",
+    "prompt": "Carnival in the Snow — Paul Klee (German, 1879–1940) [CMA CC0]"
+  },
+  "cma_153393": {
+    "file": "cma_153393.png",
+    "tier": "love",
+    "prompt": "Study for Mehmet Ali Pasha — John Frederick Lewis (British, 1805–1876) [CMA CC0]"
+  },
+  "cma_138504": {
+    "file": "cma_138504.png",
+    "tier": "love",
+    "prompt": "Souvenir of Seville — Charles Conder (British, 1868–1909) [CMA CC0]"
+  },
+  "cma_123433": {
+    "file": "cma_123433.png",
+    "tier": "nope",
+    "prompt": "Bahram Gur Arrives at the House of a Merchant, text page (recto), from a Shahnama (Book of Kings) of Firdausi (940–1019 or 1025), known as the Great Mongol Shahnama — Unknown [CMA CC0]"
+  },
+  "cma_133447": {
+    "file": "cma_133447.png",
+    "tier": "nope",
+    "prompt": "Royal Reception in a Landscape, left folio from the double frontispiece of a Shahnama (Book of Kings) of Firdausi (Persian, about 940–1019 or 1025) — Unknown [CMA CC0]"
+  },
+  "cma_169594": {
+    "file": "cma_169594.png",
+    "tier": "love",
+    "prompt": "The Fleet Off the Coast, Beachy Head — Samuel Atkins (British, 1760–1810) [CMA CC0]"
+  },
+  "cma_149096": {
+    "file": "cma_149096.png",
+    "tier": "love",
+    "prompt": "Stag Lying Down — Rosa Bonheur (French, 1822–1899) [CMA CC0]"
+  },
+  "cma_124001": {
+    "file": "cma_124001.png",
+    "tier": "nope",
+    "prompt": "Left side of a double-page album folio: Outside a Royal Encampment (recto) and Calligraphy, Persian Verses (verso) — Bihzad (Iranian, active 1470–1506) [CMA CC0]"
+  },
+  "cma_164753": {
+    "file": "cma_164753.png",
+    "tier": "love",
+    "prompt": "A Herdsman with Three Cows by an Upland Pool — Thomas Gainsborough (British, 1727–1788) [CMA CC0]"
+  },
+  "cma_132616": {
+    "file": "cma_132616.png",
+    "tier": "love",
+    "prompt": "Still Life with Birds and Fruit — Giovanna Garzoni (Italian, 1600–1670) [CMA CC0]"
+  },
+  "cma_117915": {
+    "file": "cma_117915.png",
+    "tier": "love",
+    "prompt": "The Ruby Range, Nevada — Thomas Moran (American, born England, 1837–1926) [CMA CC0]"
+  },
+  "cma_108884": {
+    "file": "cma_108884.png",
+    "tier": "love",
+    "prompt": "Sir Anthony Mildmay, Knight of Apethorpe, Northamptonshire — Nicholas Hilliard (English, c. 1547–1619) [CMA CC0]"
+  },
+  "cma_121288": {
+    "file": "cma_121288.png",
+    "tier": "love",
+    "prompt": "Portrait of Sandford Peacocke — William Wood (British, c. 1768–1809) [CMA CC0]"
+  },
+  "cma_127231": {
+    "file": "cma_127231.png",
+    "tier": "love",
+    "prompt": "Portrait of Thomas Hobbes — Samuel Cooper (British, 1608/09–1672) [CMA CC0]"
+  },
+  "cma_675150": {
+    "file": "cma_675150.png",
+    "tier": "love",
+    "prompt": "The Good Samaritan — Gustave Moreau (French, 1826–1898) [CMA CC0]"
+  },
+  "cma_160091": {
+    "file": "cma_160091.png",
+    "tier": "love",
+    "prompt": "On the Harlem River — William Rickarby Miller (American, 1818–1893) [CMA CC0]"
+  },
+  "cma_168281": {
+    "file": "cma_168281.png",
+    "tier": "love",
+    "prompt": "A View from Moel Cynwich: Looking Over the Vale of Afon Mawddach and Toward Cader Idris — William Turner (British, 1789–1862) [CMA CC0]"
+  },
+  "cma_163796": {
+    "file": "cma_163796.png",
+    "tier": "love",
+    "prompt": "On the Thames — David Cox (British, 1783–1859) [CMA CC0]"
+  },
+  "cma_518715": {
+    "file": "cma_518715.png",
+    "tier": "love",
+    "prompt": "Luton Park, Bedfordshire — Paul Sandby (British, 1731–1809) [CMA CC0]"
+  },
+  "cma_119033": {
+    "file": "cma_119033.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man, Possibly Sir Soulden Lawrence — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_105769": {
+    "file": "cma_105769.png",
+    "tier": "love",
+    "prompt": "Pierrot — Paul Gavarni (French, 1804–1866) [CMA CC0]"
+  },
+  "cma_74601": {
+    "file": "cma_74601.png",
+    "tier": "love",
+    "prompt": "Two Boats at the Harbor of Dieppe — Eugène Delacroix (French, 1798–1863) [CMA CC0]"
+  },
+  "cma_130330": {
+    "file": "cma_130330.png",
+    "tier": "love",
+    "prompt": "Self-Portrait — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_148149": {
+    "file": "cma_148149.png",
+    "tier": "love",
+    "prompt": "The Arch of Titus and the Coliseum, Rome — Thomas Hartley Cromek (British, 1809–1873) [CMA CC0]"
+  },
+  "cma_120829": {
+    "file": "cma_120829.png",
+    "tier": "love",
+    "prompt": "Portrait of a Woman in Blue — Peter Cross (British, c. 1645–1724) [CMA CC0]"
+  },
+  "cma_452194": {
+    "file": "cma_452194.png",
+    "tier": "love",
+    "prompt": "Studies of Insects — Johannes Bronckhorst (Netherlands, 1648–1727) [CMA CC0]"
+  },
+  "cma_124235": {
+    "file": "cma_124235.png",
+    "tier": "love",
+    "prompt": "A Clam-Bake — Winslow Homer (American, 1836–1910) [CMA CC0]"
+  },
+  "cma_108522": {
+    "file": "cma_108522.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man — Nicholas Freese (British, 1762–after 1824) [CMA CC0]"
+  },
+  "cma_106587": {
+    "file": "cma_106587.png",
+    "tier": "love",
+    "prompt": "The Wreck — Frank Wilcox (American, 1887–1964) [CMA CC0]"
+  },
+  "cma_94634": {
+    "file": "cma_94634.png",
+    "tier": "love",
+    "prompt": "The Blue Gown (Portrait of Ethel Coe) — Martha S. Baker (American, 1871–1911) [CMA CC0]"
+  },
+  "cma_148608": {
+    "file": "cma_148608.png",
+    "tier": "love",
+    "prompt": "Lake Memphremagog — Harry Fenn (American, 1838/45–1911) [CMA CC0]"
+  },
+  "cma_130307": {
+    "file": "cma_130307.png",
+    "tier": "love",
+    "prompt": "Manana Islands — Frank Wilcox (American, 1887–1964) [CMA CC0]"
+  },
+  "cma_163795": {
+    "file": "cma_163795.png",
+    "tier": "love",
+    "prompt": "Leigh Tor Rocks at Poundsgate, near New Bridge on the Dart, Devon — John White Abbott (British, 1763–1851) [CMA CC0]"
+  },
+  "cma_170714": {
+    "file": "cma_170714.png",
+    "tier": "love",
+    "prompt": "The Wood Gatherers — John William North (British, 1842–1924) [CMA CC0]"
+  },
+  "cma_163791": {
+    "file": "cma_163791.png",
+    "tier": "love",
+    "prompt": "Neath Abbey — Peter De Wint (British, 1784–1849) [CMA CC0]"
+  },
+  "cma_120827": {
+    "file": "cma_120827.png",
+    "tier": "love",
+    "prompt": "Portrait of Catherine Clemens and Her Son, John Marcus Clemens — Richard Cosway (British, 1742–1821) [CMA CC0]"
+  },
+  "cma_123437": {
+    "file": "cma_123437.png",
+    "tier": "love",
+    "prompt": "A Fisherman's Daughter — Winslow Homer (American, 1836–1910) [CMA CC0]"
+  },
+  "cma_173172": {
+    "file": "cma_173172.png",
+    "tier": "love",
+    "prompt": "In Austrian Tyrol — John Singer Sargent (American, born Italy, 1856–1925) [CMA CC0]"
+  },
+  "cma_309586": {
+    "file": "cma_309586.png",
+    "tier": "love",
+    "prompt": "Traunstein River on the Road to Empfig, Bavaria — William Stanley Haseltine (American, 1835–1900) [CMA CC0]"
+  },
+  "cma_160114": {
+    "file": "cma_160114.png",
+    "tier": "love",
+    "prompt": "Portrait of Miss Mary Tadman — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_74600": {
+    "file": "cma_74600.png",
+    "tier": "love",
+    "prompt": "A Caravan in the Desert — Narcisse Berchère (French, 1819–1891) [CMA CC0]"
+  },
+  "cma_149088": {
+    "file": "cma_149088.png",
+    "tier": "love",
+    "prompt": "Landscape Near Paris — Léon Bonvin (French, 1834–1866) [CMA CC0]"
+  },
+  "cma_74571": {
+    "file": "cma_74571.png",
+    "tier": "love",
+    "prompt": "Two Dolls or Puppets Sitting on Cushions — Henri Joseph Harpignies (French, 1819–1916) [CMA CC0]"
+  },
+  "cma_144221": {
+    "file": "cma_144221.png",
+    "tier": "love",
+    "prompt": "Vesuvius and the Bay of Naples from a Cave — Adolf von Heydeck (German, 1787–1856) [CMA CC0]"
+  },
+  "cma_170713": {
+    "file": "cma_170713.png",
+    "tier": "love",
+    "prompt": "Barnaby Rudge Helping Lead the Gordon Riots — Charles Green (British, 1840–1898) [CMA CC0]"
+  },
+  "cma_168810": {
+    "file": "cma_168810.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man Holding a Glass — Joseph Daniel (British, c. 1760–1803) [CMA CC0]"
+  },
+  "cma_152330": {
+    "file": "cma_152330.png",
+    "tier": "love",
+    "prompt": "Iconographic Sketchbook — Unknown [CMA CC0]"
+  },
+  "cma_130974": {
+    "file": "cma_130974.png",
+    "tier": "love",
+    "prompt": "The Rocky Seashore — Maurice Prendergast (American, born Newfoundland [now Canada], 1858–1924) [CMA CC0]"
+  },
+  "cma_119019": {
+    "file": "cma_119019.png",
+    "tier": "love",
+    "prompt": "Portrait of Anne Hyde, Duchess of York — Nicholas Dixon (British, c. 1708) [CMA CC0]"
+  },
+  "cma_166622": {
+    "file": "cma_166622.png",
+    "tier": "love",
+    "prompt": "Carcasses — Alexandre-Gabriel Decamps (French, 1803–1860) [CMA CC0]"
+  },
+  "cma_119712": {
+    "file": "cma_119712.png",
+    "tier": "love",
+    "prompt": "In the Alps — Hercules Brabazon Brabazon (British, 1821–1906) [CMA CC0]"
+  },
+  "cma_131996": {
+    "file": "cma_131996.png",
+    "tier": "love",
+    "prompt": "Backyards in Winter (Castoff Christmas Tree) — Charles Burchfield (American, 1893–1967) [CMA CC0]"
+  },
+  "cma_149870": {
+    "file": "cma_149870.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Anonymous [CMA CC0]"
+  },
+  "cma_120821": {
+    "file": "cma_120821.png",
+    "tier": "love",
+    "prompt": "Aeneas in the Underworld, Design for a Fan — François Boucher (French, 1703–1770) [CMA CC0]"
+  },
+  "cma_132366": {
+    "file": "cma_132366.png",
+    "tier": "love",
+    "prompt": "Mink Lake, Adirondacks — Winslow Homer (American, 1836–1910) [CMA CC0]"
+  },
+  "cma_118472": {
+    "file": "cma_118472.png",
+    "tier": "love",
+    "prompt": "Page from a Qur'an, Sura al-Nisa 4, Verses 157–58 — Unknown [CMA CC0]"
+  },
+  "cma_123466": {
+    "file": "cma_123466.png",
+    "tier": "love",
+    "prompt": "Indian Camp, Roberval, P.Q. — Winslow Homer (American, 1836–1910) [CMA CC0]"
+  },
+  "cma_94633": {
+    "file": "cma_94633.png",
+    "tier": "love",
+    "prompt": "An Art Student of Paris — Martha S. Baker (American, 1871–1911) [CMA CC0]"
+  },
+  "cma_132090": {
+    "file": "cma_132090.png",
+    "tier": "love",
+    "prompt": "The Green Dragon — Arthur Rackham (British, 1867–1939) [CMA CC0]"
+  },
+  "cma_693424": {
+    "file": "cma_693424.png",
+    "tier": "love",
+    "prompt": "View of the Midwest Plains — Frédéric Auguste Bartholdi (French, 1834–1904) [CMA CC0]"
+  },
+  "cma_117908": {
+    "file": "cma_117908.png",
+    "tier": "love",
+    "prompt": "Albano, Italy — George Inness (American, 1825–1894) [CMA CC0]"
+  },
+  "cma_124806": {
+    "file": "cma_124806.png",
+    "tier": "love",
+    "prompt": "View of Castel Gandolfo — Myles Birket Foster (British, 1825–1899) [CMA CC0]"
+  },
+  "cma_118471": {
+    "file": "cma_118471.png",
+    "tier": "love",
+    "prompt": "Double-Sided Leaf from a Qur'an — Unknown [CMA CC0]"
+  },
+  "cma_154392": {
+    "file": "cma_154392.png",
+    "tier": "love",
+    "prompt": "Vajrapani Embroidered Mount with Garuda — Choying Dorje, the Tenth Black Hat Karmapa (Tibetan, 1604–1674) [CMA CC0]"
+  },
+  "cma_120839": {
+    "file": "cma_120839.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man — Nathaniel Plimer (British, 1757–1822) [CMA CC0]"
+  },
+  "cma_170140": {
+    "file": "cma_170140.png",
+    "tier": "love",
+    "prompt": "Waterfall between Chiavenna and Mount Splügen — Francis Towne (British, 1739/40–1816) [CMA CC0]"
+  },
+  "cma_149871": {
+    "file": "cma_149871.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Anonymous [CMA CC0]"
+  },
+  "cma_149872": {
+    "file": "cma_149872.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Anonymous [CMA CC0]"
+  },
+  "cma_149873": {
+    "file": "cma_149873.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Anonymous [CMA CC0]"
+  },
+  "cma_149863": {
+    "file": "cma_149863.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Unknown [CMA CC0]"
+  },
+  "cma_329329": {
+    "file": "cma_329329.png",
+    "tier": "love",
+    "prompt": "Convolvulus and Metamorphosis of the Convolvulus Hawk Moth — Maria Sibylla Merian (German, active Netherlands, 1647–1717) [CMA CC0]"
+  },
+  "cma_120897": {
+    "file": "cma_120897.png",
+    "tier": "love",
+    "prompt": "Study for \"The Peep-O’-Day Boys’ Cabin, in the West of Ireland\" (\"The Sleeping Whiteboy\") — David Wilkie (British, 1785–1841) [CMA CC0]"
+  },
+  "cma_166198": {
+    "file": "cma_166198.png",
+    "tier": "love",
+    "prompt": "Virgin and Child — Anna Maria Carew (British) [CMA CC0]"
+  },
+  "cma_674070": {
+    "file": "cma_674070.png",
+    "tier": "love",
+    "prompt": "The Manor House, Cresswells — Hendrick Danckerts (Dutch, 1625–1680) [CMA CC0]"
+  },
+  "cma_149869": {
+    "file": "cma_149869.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Anonymous [CMA CC0]"
+  },
+  "cma_311841": {
+    "file": "cma_311841.png",
+    "tier": "love",
+    "prompt": "Abu Simbel — Henry Roderick Newman (American, 1833–1918) [CMA CC0]"
+  },
+  "cma_168764": {
+    "file": "cma_168764.png",
+    "tier": "love",
+    "prompt": "Portrait of Anne Law (née Towry), 1st Lady Ellenborough — John Linnell (British, 1792–1882) [CMA CC0]"
+  },
+  "cma_438886": {
+    "file": "cma_438886.png",
+    "tier": "love",
+    "prompt": "A Canal, Venice — James Holland (British, 1800–1870) [CMA CC0]"
+  },
+  "cma_124809": {
+    "file": "cma_124809.png",
+    "tier": "love",
+    "prompt": "The Resurrection of Christ — John La Farge (American, 1835–1910) [CMA CC0]"
+  },
+  "cma_149868": {
+    "file": "cma_149868.png",
+    "tier": "love",
+    "prompt": "Cloud Study — Anonymous [CMA CC0]"
+  },
+  "cma_121266": {
+    "file": "cma_121266.png",
+    "tier": "love",
+    "prompt": "Portrait of the Hon. Anne Annesley, later Countess of Mountnorris — Richard Cosway (British, 1742–1821) [CMA CC0]"
+  },
+  "cma_135649": {
+    "file": "cma_135649.png",
+    "tier": "love",
+    "prompt": "Brier Bush Rose or Dog Rose (Rosa Sepium Rosea) — Pierre-Joseph Redouté (French, 1759–1840) [CMA CC0]"
+  },
+  "cma_121281": {
+    "file": "cma_121281.png",
+    "tier": "love",
+    "prompt": "Portrait of Susan Coren Towers — James Peale (American, born the thirteen colonies, 1749–1831) [CMA CC0]"
+  },
+  "cma_662030": {
+    "file": "cma_662030.png",
+    "tier": "love",
+    "prompt": "A Young Black Woman Fetching Water — Eugène Delacroix (French, 1798–1863) [CMA CC0]"
+  },
+  "cma_127229": {
+    "file": "cma_127229.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_121283": {
+    "file": "cma_121283.png",
+    "tier": "love",
+    "prompt": "Portrait of a Young Man — Andrew Plimer (British, 1763–1837) [CMA CC0]"
+  },
+  "cma_160104": {
+    "file": "cma_160104.png",
+    "tier": "love",
+    "prompt": "Bridgenorth, Shropshire — Unknown [CMA CC0]"
+  },
+  "cma_123421": {
+    "file": "cma_123421.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_109583": {
+    "file": "cma_109583.png",
+    "tier": "love",
+    "prompt": "Gulls Feeding — Henry Keller (American, born Germany, 1869–1949) [CMA CC0]"
+  },
+  "cma_119030": {
+    "file": "cma_119030.png",
+    "tier": "love",
+    "prompt": "Portrait of Samuel Butler — Bernard Lens (British, 1681–1740) [CMA CC0]"
+  },
+  "cma_123413": {
+    "file": "cma_123413.png",
+    "tier": "love",
+    "prompt": "Portrait of a Woman, called Mrs. Close — Horace Hone (British, 1756–1825) [CMA CC0]"
+  },
+  "cma_160113": {
+    "file": "cma_160113.png",
+    "tier": "love",
+    "prompt": "Portrait of General Keith MacAlister — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_132089": {
+    "file": "cma_132089.png",
+    "tier": "love",
+    "prompt": "And Now They Never Meet in Grove or Green — Arthur Rackham (British, 1867–1939) [CMA CC0]"
+  },
+  "cma_127226": {
+    "file": "cma_127226.png",
+    "tier": "love",
+    "prompt": "Beach, St. Malo — Maurice Prendergast (American, born Newfoundland [now Canada], 1858–1924) [CMA CC0]"
+  },
+  "cma_123411": {
+    "file": "cma_123411.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man — George Engleheart (British, 1752–1829) [CMA CC0]"
+  },
+  "cma_144290": {
+    "file": "cma_144290.png",
+    "tier": "love",
+    "prompt": "Cormorant Cliff, Jamestown, Rhode Island — William Trost Richards (American, 1833–1905) [CMA CC0]"
+  },
+  "cma_120838": {
+    "file": "cma_120838.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man and Portrait of a Woman (pair) — Nathaniel Plimer (British, 1757–1822) [CMA CC0]"
+  },
+  "cma_130600": {
+    "file": "cma_130600.png",
+    "tier": "love",
+    "prompt": "Portrait of Louis-Philippe, Duke of Orléans, later King of the French — Richard Cosway (British, 1742–1821) [CMA CC0]"
+  },
+  "cma_166703": {
+    "file": "cma_166703.png",
+    "tier": "love",
+    "prompt": "The Suburbs: Stock Raiser and Captain — Paul Gavarni (French, 1804–1866) [CMA CC0]"
+  },
+  "cma_151226": {
+    "file": "cma_151226.png",
+    "tier": "love",
+    "prompt": "The Mausoleum of Akbar at Secundrabad — Unknown [CMA CC0]"
+  },
+  "cma_151019": {
+    "file": "cma_151019.png",
+    "tier": "love",
+    "prompt": "Demon in chains — Muhammad Siya Qalam (Iranian) [CMA CC0]"
+  },
+  "cma_132938": {
+    "file": "cma_132938.png",
+    "tier": "love",
+    "prompt": "Trompe l'Oeil Still Life — Jacobus Cornelis Meyer (Dutch, active 1700s) [CMA CC0]"
+  },
+  "cma_121286": {
+    "file": "cma_121286.png",
+    "tier": "love",
+    "prompt": "Portrait of Lieutenant General Daniel Burr — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_160119": {
+    "file": "cma_160119.png",
+    "tier": "love",
+    "prompt": "Portrait of Sir John Macpherson, 1st Baronet, Governor-General of India — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_74609": {
+    "file": "cma_74609.png",
+    "tier": "love",
+    "prompt": "Women in an Interior — Paul Delaroche (French, 1797–1856) [CMA CC0]"
+  },
+  "cma_160115": {
+    "file": "cma_160115.png",
+    "tier": "love",
+    "prompt": "Portrait of Sir Captain West of the Dutton Indiaman — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_166675": {
+    "file": "cma_166675.png",
+    "tier": "love",
+    "prompt": "Landscape — Narcisse Diaz de la Peña (French, 1807–1876) [CMA CC0]"
+  },
+  "cma_128875": {
+    "file": "cma_128875.png",
+    "tier": "love",
+    "prompt": "Moroccans in the Countryside — Eugène Delacroix (French, 1798–1863) [CMA CC0]"
+  },
+  "cma_103820": {
+    "file": "cma_103820.png",
+    "tier": "love",
+    "prompt": "Portrait of Mademoiselle Marie-Anne Adelaide Le Normand — François Dumont (French, 1751–1831) [CMA CC0]"
+  },
+  "cma_154393": {
+    "file": "cma_154393.png",
+    "tier": "love",
+    "prompt": "Vajrapani\r\nEmbroidered Mount with Garuda — Choying Dorje, the Tenth Black Hat Karmapa (Tibetan, 1604–1674) [CMA CC0]"
+  },
+  "cma_443834": {
+    "file": "cma_443834.png",
+    "tier": "love",
+    "prompt": "A scene of the life of Alexander from the Sharaf-nameh — Unknown [CMA CC0]"
+  },
+  "cma_157083": {
+    "file": "cma_157083.png",
+    "tier": "love",
+    "prompt": "Cliffs by the Sea at Cézembre, Brittany — Eugène Isabey (French, 1803–1886) [CMA CC0]"
+  },
+  "cma_109042": {
+    "file": "cma_109042.png",
+    "tier": "love",
+    "prompt": "Art Lovers — Honoré Daumier (French, 1808–1879) [CMA CC0]"
+  },
+  "cma_120831": {
+    "file": "cma_120831.png",
+    "tier": "love",
+    "prompt": "Portrait of a Man — George Engleheart (British, 1752–1829) [CMA CC0]"
+  },
+  "cma_169567": {
+    "file": "cma_169567.png",
+    "tier": "love",
+    "prompt": "Portrait of a Woman — The Artist \"V\" (British) [CMA CC0]"
+  },
+  "cma_121287": {
+    "file": "cma_121287.png",
+    "tier": "love",
+    "prompt": "Portrait of an Officer — John I Smart (British, 1741–1811) [CMA CC0]"
+  },
+  "cma_102068": {
+    "file": "cma_102068.png",
+    "tier": "love",
+    "prompt": "Landscape — François-Auguste Ravier (French, 1814–1895) [CMA CC0]"
+  },
+  "cma_146194": {
+    "file": "cma_146194.png",
+    "tier": "love",
+    "prompt": "Black and White Bird Perched on a Shrub — Shafi' Abbasi (Iranian) [CMA CC0]"
+  }
+}

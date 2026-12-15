@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Monet p5.brush Sandbox</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #f6f1e8;
+      width: 100%;
+      height: 100%;
+    }
+    canvas {
+      display: block;
+    }
+  </style>
+  <script src="/assets/vendor/p5.min.js"></script>
+  <script src="/assets/vendor/p5.brush.min.js"></script>
+</head>
+<body>
+  <script>
+    window.__MONET_STATE__ = {
+      done: false,
+      errors: [],
+      brushCalls: 0,
+      brushMethods: {},
+      canvasReady: false,
+      frameCount: 0
+    };
+
+    window.addEventListener("error", (ev) => {
+      window.__MONET_STATE__.errors.push(
+        ev.message || (ev.error && ev.error.stack) || String(ev)
+      );
+      window.__MONET_STATE__.done = true;
+    });
+    window.addEventListener("unhandledrejection", (ev) => {
+      window.__MONET_STATE__.errors.push(
+        "UnhandledRejection: " + (ev.reason && ev.reason.stack ? ev.reason.stack : String(ev.reason))
+      );
+    });
+
+    // Instrument p5.brush methods at runtime to verify genuine brush usage (anti-reward-hacking)
+    (function instrumentBrush() {
+      if (typeof window.brush !== "object" || window.brush === null) return;
+      if (typeof window.brush.render !== "function") {
+        window.brush.render = function () {};
+      }
+      // Graceful shims for commonly hallucinated p5.brush v2/p5 APIs
+      if (typeof window.brush.noFillBleed !== "function" && typeof window.brush.fillBleed === "function") {
+        window.brush.noFillBleed = function () {
+          return window.brush.fillBleed(0);
+        };
+      }
+      if (typeof window.brush.ellipse !== "function" && typeof window.brush.polygon === "function") {
+        window.brush.ellipse = function (cx, cy, w, h) {
+          const rx = Math.abs(w || 0) * 0.5;
+          const ry = Math.abs(h !== undefined ? h : w || 0) * 0.5;
+          const pts = [];
+          const steps = 24;
+          for (let i = 0; i < steps; i++) {
+            const a = (i / steps) * Math.PI * 2;
+            pts.push([cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]);
+          }
+          return window.brush.polygon(pts);
+        };
+      }
+      if (typeof window.brush.point !== "function" && typeof window.brush.line === "function") {
+        window.brush.point = function (x, y) {
+          return window.brush.line(x, y, x + 0.5, y + 0.5);
+        };
+      }
+      const tracked = [
+        "fill", "fillBleed", "fillTexture", "hatch", "hatchStyle",
+        "set", "pick", "stroke", "line", "flowLine", "spline", "polygon",
+        "rect", "circle", "arc", "bleed", "wash", "add", "beginShape",
+        "endShape", "render", "box", "field", "setHatch", "strokeWeight"
+      ];
+      for (const name of tracked) {
+        if (typeof window.brush[name] === "function") {
+          const orig = window.brush[name];
+          window.brush[name] = function (...args) {
+            window.__MONET_STATE__.brushCalls += 1;
+            window.__MONET_STATE__.brushMethods[name] =
+              (window.__MONET_STATE__.brushMethods[name] || 0) + 1;
+            return orig.apply(this, args);
+          };
+        }
+      }
+    })();
+
+    window.__MONET_RUN_SKETCH__ = async function (userCode, width, height) {
+      window.__MONET_STATE__.done = false;
+      window.__MONET_STATE__.errors = [];
+      window.__MONET_STATE__.brushCalls = 0;
+      window.__MONET_STATE__.brushMethods = {};
+      window.__MONET_STATE__.canvasReady = false;
+      window.__MONET_STATE__.frameCount = 0;
+
+      // Remove previous canvases if any
+      document.querySelectorAll("canvas").forEach((c) => c.remove());
+
+      try {
+        // Evaluate user sketch in global scope so p5 v2 global mode picks up setup()/draw()
+        const scriptEl = document.createElement("script");
+        scriptEl.textContent = `
+          ${userCode}
+          ;(function () {
+            const _origSetup = typeof window.setup === "function" ? window.setup : null;
+            const _origDraw = typeof window.draw === "function" ? window.draw : null;
+            window.setup = async function () {
+              try {
+                if (typeof window.lerpColor === "function" && typeof window.color === "function" && !window.lerpColor.__monetShimmed) {
+                  const _origLerpColor = window.lerpColor;
+                  const _wrappedLerpColor = function (c1, c2, amt) {
+                    const a = (typeof c1 === "string" || Array.isArray(c1)) ? window.color(c1) : c1;
+                    const b = (typeof c2 === "string" || Array.isArray(c2)) ? window.color(c2) : c2;
+                    return _origLerpColor.call(this, a, b, amt);
+                  };
+                  _wrappedLerpColor.__monetShimmed = true;
+                  window.lerpColor = _wrappedLerpColor;
+                }
+                if (_origSetup) {
+                  await _origSetup();
+                } else {
+                  createCanvas(${width}, ${height}, WEBGL);
+                  background('#f6f1e8');
+                }
+                if (typeof brush !== "undefined" && typeof brush.render === "function") {
+                  try { brush.render(); } catch (e) {}
+                }
+                if (typeof noLoop === "function") {
+                  noLoop();
+                }
+              } catch (err) {
+                window.__MONET_STATE__.errors.push(err && err.stack ? err.stack : String(err));
+              } finally {
+                window.__MONET_STATE__.canvasReady = !!document.querySelector("canvas");
+                if (!_origDraw) {
+                  window.__MONET_STATE__.done = true;
+                }
+              }
+            };
+            if (_origDraw) {
+              window.draw = function () {
+                try {
+                  _origDraw();
+                  if (typeof brush !== "undefined" && typeof brush.render === "function") {
+                    try { brush.render(); } catch (e) {}
+                  }
+                } catch (err) {
+                  window.__MONET_STATE__.errors.push(err && err.stack ? err.stack : String(err));
+                } finally {
+                  window.__MONET_STATE__.frameCount += 1;
+                  if (typeof noLoop === "function") {
+                    noLoop();
+                  }
+                  window.__MONET_STATE__.canvasReady = !!document.querySelector("canvas");
+                  window.__MONET_STATE__.done = true;
+                }
+              };
+            }
+          })();
+        `;
+        document.body.appendChild(scriptEl);
+
+        // Manually instantiate p5 if not already auto-booted
+        if (typeof window.p5 === "function") {
+          new window.p5();
+        }
+      } catch (err) {
+        window.__MONET_STATE__.errors.push(err && err.stack ? err.stack : String(err));
+        window.__MONET_STATE__.done = true;
+      }
+    };
+  </script>
+</body>
+</html>
